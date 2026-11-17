@@ -1,5 +1,5 @@
 ---
-name: BPI-R4 + main_router packages - kernel 7.4
+name: BPI-R4 + main_router packages - kernel 7.4 - GCC 16
 
 on:
   workflow_dispatch:
@@ -26,6 +26,6 @@ jobs:
         common/mlo
       target_path: bin/targets/mediatek/filogic
       release_prefix: BPi-R4
-      title: OpenWRT BPI-R4 - kernel 7.4
+      title: OpenWRT BPI-R4 - kernel 7.4 - GCC 16
       description: Updated prebuilt images with main_router packages
       enable_ccache: true

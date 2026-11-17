@@ -6,7 +6,7 @@
 # way to run the system. Now it would be using chainload.
 # To bootstrap the router, see: https://github.com/hurrian/w1700k-ubi-installer
 # then in the system, push the firmware and just do: sysupgrade --force firmware.bin
-name: Quantum Fiber W1700k - kernel 7.4 - dumb AP
+name: Quantum Fiber W1700k - kernel 7.4 - GCC 16 - dumb AP
 
 on:
   workflow_dispatch:
@@ -32,6 +32,6 @@ jobs:
         common/mbedtls
       target_path: bin/targets/airoha/an7581
       release_prefix: airoha
-      title: OpenWrt Quantum Fiber W1700k - kernel 7.4
+      title: OpenWrt Quantum Fiber W1700k - kernel 7.4 - GCC 16
       description: Updated prebuilt images based on kernel 7.4, configured as dumb AP
       enable_ccache: true
