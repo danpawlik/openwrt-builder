@@ -35,6 +35,7 @@ config rule
 	option dest_port '68'
 	option target 'ACCEPT'
 	option family 'ipv4'
+	option enabled '1'
 
 config rule
 	option name 'Allow-Ping'
@@ -43,6 +44,7 @@ config rule
 	option icmp_type 'echo-request'
 	option family 'ipv4'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-IGMP'
@@ -50,6 +52,7 @@ config rule
 	option proto 'igmp'
 	option family 'ipv4'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-DHCPv6'
@@ -58,6 +61,7 @@ config rule
 	option dest_port '546'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-MLD'
@@ -70,6 +74,7 @@ config rule
 	list icmp_type '143/0'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-ICMPv6-Input'
@@ -89,6 +94,7 @@ config rule
 	option limit '1000/sec'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-ICMPv6-Forward'
@@ -105,6 +111,7 @@ config rule
 	option limit '1000/sec'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-IPSec-ESP'
@@ -112,6 +119,7 @@ config rule
 	option dest 'lan'
 	option proto 'esp'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-ISAKMP'
@@ -120,6 +128,7 @@ config rule
 	option dest_port '500'
 	option proto 'udp'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule 'wg'
 	option name 'Allow-WireGuard-lan'
@@ -127,6 +136,16 @@ config rule 'wg'
 	option dest_port '51820'
 	option proto 'udp'
 	option target 'ACCEPT'
+	option enabled '1'
+
+config rule
+	option name 'Block-DNS-from-WAN'
+	option src 'wan'
+	option dest_port '53'
+	list proto 'tcp'
+	list proto 'udp'
+	option target 'REJECT'
+	option enabled '1'
 
 config rule
 	option name 'Block-Public-DNS-and-force-DoH-DoT'
@@ -156,11 +175,24 @@ config redirect
 	option dest_port '8989'
 	option enabled '0'
 
-config rule
-	option name 'Block-DNS-from-WAN'
-	option src 'wan'
-	option dest_port '53'
-	list proto 'tcp'
-	list proto 'udp'
-	option target 'REJECT'
+config zone
+	option name 'tailscale'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	option masq '1'
+	option mtu_fix '1'
+	list network 'tailscale'
+
+config forwarding
+	option src 'lan'
+	option dest 'tailscale'
+
+config forwarding
+	option src 'tailscale'
+	option dest 'lan'
+
+config forwarding
+	option src 'tailscale'
+	option dest 'wan'
 

@@ -1,47 +1,43 @@
+## It is better to set own overhead and mpu than what is set in the template
+## https://forum.openwrt.org/t/qosify-new-package-for-dscp-marking-cake/111789/729
+# option overhead_type ethernet
 config defaults
-	list defaults /etc/qosify/*.conf
-	option dscp_prio video
-	option dscp_icmp +besteffort
-	option dscp_default_udp besteffort
-	option prio_max_avg_pkt_len 500
+        list defaults /etc/qosify/*.conf
+        option dscp_prio voice
+        option dscp_icmp besteffort
+        option dscp_default_udp +besteffort
+        option prio_max_avg_pkt_len 500
 
 config class besteffort
-	option ingress CS0
-	option egress CS0
+        option ingress CS0
+        option egress CS0
 
 config class bulk
-	option ingress LE
-	option egress LE
+        option ingress LE
+        option egress LE
 
 config class video
-	option ingress AF41
-	option egress AF41
+        option ingress AF41
+        option egress AF41
 
 config class voice
-	option ingress CS6
-	option egress CS6
-	option bulk_trigger_pps 100
-	option bulk_trigger_timeout 5
-	option dscp_bulk CS0
+        option ingress CS6
+        option egress CS6
+        option bulk_trigger_pps 100
+        option bulk_trigger_timeout 5
+        option dscp_bulk CS0
 
-config interface wan
-	option name wan
-	option disabled 0
-	option bandwidth_up 920mbit
-	option bandwidth_down 920mbit
-	option overhead_type ethernet
-	option ingress 1
-	option egress 1
-	option mode diffserv4
-	option nat 1
-	option host_isolate 1
-	option autorate_ingress 0
-	option ingress_options ""
-	option egress_options ""
-	option options ""
-
-config device wandev
-	option disabled 0
-	option name wan
-	option bandwidth 920mbit
-
+config interface 'wan'
+	option name 'wan'
+	option disabled '0'
+	option bandwidth_up '850mbit'
+	option bandwidth_down '780mbit'
+	option mode 'diffserv4'
+	option nat '1'
+	option host_isolate '1'
+	option autorate_ingress '0'
+	option ingress '1'
+	option egress '1'
+	option multiqueue '1'
+	option overhead_type 'none'
+	option options 'overhead 46 mpu 84'

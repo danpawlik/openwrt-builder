@@ -1,4 +1,4 @@
-FROM fedora:44
+FROM fedora:45
 
 RUN yum update -y && dnf -y group install development-tools
 

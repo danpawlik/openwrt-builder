@@ -1,4 +1,4 @@
 
 config irqbalance 'irqbalance'
-	option enabled '1'
+	option enabled '0'
 

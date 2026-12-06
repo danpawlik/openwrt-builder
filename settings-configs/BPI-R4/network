@@ -2,67 +2,75 @@
 config interface 'loopback'
 	option device 'lo'
 	option proto 'static'
-	option ipaddr '127.0.0.1'
-	option netmask '255.0.0.0'
+	list ipaddr '127.0.0.1/8'
 
 config globals 'globals'
-	option ula_prefix 'fd25:6d69:eb21::/48'
-	option packet_steering '1'
-	option steering_flows '128'
+	option ula_prefix 'fd26:62cc:xxx::/48'
+	option dhcp_default_duid '000479c6a2223f4e429b8eba25706b6f123d'
+	option steering_flows '256'
 
 config device
 	option name 'br-lan'
 	option type 'bridge'
-	list ports 'sfp-lan'
 	list ports 'lan1'
 	list ports 'lan2'
 	list ports 'lan3'
-	option stp '1'
+	list ports 'sfp-lan'
+	option igmp_snooping '1'
 
 config interface 'lan'
 	option device 'br-lan'
 	option proto 'static'
-	option ipaddr '192.168.88.1'
-	option netmask '255.255.255.0'
+	list ipaddr '192.168.88.1/24'
 	option ip6assign '60'
+	option stp '1'
+	option priority '61440'
 
 config device
 	option name 'br-wan'
 	option type 'bridge'
-	list ports 'sfp-wan'
 	list ports 'wan'
-	option macaddr 'B6:XX:XX:XX:XX:34'
+	list ports 'sfp-wan'
 
 config device
 	option name 'wan'
-	option macaddr 'B6:XX:XX:XX:XX:34'
-
-config device
-	option name 'sfp-wan'
-	option macaddr 'B6:XX:XX:XX:XX:34'
-	option rxpause '1'
-	option txpause '0'
-	option autoneg '0'
-
-config device
-	option name 'sfp-lan'
-	option rxpause '1'
-	option txpause '0'
-	option autoneg '0'
 
 config interface 'wan'
-	option device 'br-wan'
-	option proto 'static'
-	option ipaddr '80.XXX.XXX.2'
-	option netmask '255.255.255.0'
-	option gateway '80.XXX.XXX.1'
-	option peerdns '0'
-	option ipv6 '0'
+	option device 'br-wan.35'
+	option proto 'pppoe'
+	option username 'USER'
+	option password 'PASSWORD'
+	option ipv6 'auto'
+	option norelease '1'
 
 config interface 'wan6'
-	option device 'br-wan'
 	option proto 'dhcpv6'
-	option auto '0'
+	option device '@wan'
 	option reqaddress 'try'
 	option reqprefix 'auto'
 	option norelease '1'
+	option peerdns '0'
+	option auto '0'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '35'
+	option name 'wan.35'
+
+config device
+	option type '8021q'
+	option ifname 'sfp-wan'
+	option vid '35'
+	option name 'sfp-wan.35'
+
+config device
+	option type '8021q'
+	option ifname 'br-wan'
+	option vid '35'
+	option name 'br-wan.35'
+
+config interface 'tailscale'
+	option proto 'none'
+	option device 'tailscale0'
+
