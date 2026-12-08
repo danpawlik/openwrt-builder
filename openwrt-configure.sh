@@ -17,7 +17,7 @@ INSTALL_USTEER=${INSTALL_USTEER:-'false'}
 DOH_PACKAGE=${DOH_PACKAGE:-'dnscrypt-proxy2'} # can be also: luci-app-unbound or dnscrypt-proxy2 or adguardhome or stubby
 CRYPTO_LIB=${CRYPTO_LIB:-'mbedtls'}           # wolfssl or openssl or mbedtls
 # ADDITIONAL_PACKAGES=${ADDITIONAL_PACKAGES:-'kmod-mt7921e kmod-mt7921-common kmod-mt7921-firmware kmod-mt7925-common kmod-mt7925e luci-app-nft-qos'}
-ADDITIONAL_PACKAGES=${ADDITIONAL_PACKAGES:-'bmon tcpdump iperf3 ethtool-full vim'}
+ADDITIONAL_PACKAGES=${ADDITIONAL_PACKAGES:-'tcpdump iperf3 ethtool-full vim'}
 INSTALL_LANG_PACKAGES=${INSTALL_LANG_PACKAGES:-'true'}
 INSTALL_MINIMUM_PACKAGES=${INSTALL_MINIMUM_PACKAGES:-'false'}
 SQM_TOOL=${SQM_TOOL:-'luci-app-sqm'}                # qosify or luci-app-sqm
@@ -50,7 +50,7 @@ fi
 PACKAGES="collectd collectd-mod-sensors \
 collectd-mod-dns collectd-mod-wireless collectd-mod-ping \
 luci-app-statistics luci htop curl owut \
-irqbalance luci-app-irqbalance "
+luci-mod-dashboard"
 
 # additional
 # fping kmod-crypto-user kmod-cryptodev
@@ -83,7 +83,7 @@ if [[ "$DEVICE" =~ Main|main ]]; then
     PACKAGES="$PACKAGES ddns-scripts luci-app-ddns"
     PACKAGES="$PACKAGES luci-proto-wireguard kmod-wireguard wireguard-tools qrencode"
     PACKAGES="$PACKAGES tc-full pciutils kmod-phy-aquantia"
-    PACKAGES="$PACKAGES kmod-tun omcproxy luci-app-omcproxy"
+    PACKAGES="$PACKAGES kmod-tun tailscale luci-app-tailscale-community"
     if [ -n "$SQM_TOOL" ]; then
         PACKAGES="$PACKAGES $SQM_TOOL"
     fi

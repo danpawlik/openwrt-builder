@@ -16,10 +16,10 @@ CONFIG_PACKAGE_luci-mod-system=y
 CONFIG_PACKAGE_luci-proto-ipv6=y
 CONFIG_PACKAGE_luci-proto-ppp=y
 CONFIG_PACKAGE_luci-theme-bootstrap=y
+CONFIG_PACKAGE_luci-mod-dashboard=y
 
 # additional packages
 CONFIG_PACKAGE_vim=y
-CONFIG_PACKAGE_bmon=y
 CONFIG_PACKAGE_htop=y
 # CONFIG_HTOP_LMSENSORS is not set
 CONFIG_PACKAGE_iperf3=y
@@ -40,11 +40,16 @@ CONFIG_PACKAGE_owut=y
 # use experimental kernel
 CONFIG_TESTING_KERNEL=y
 
+### NOTE: soon one would be removed - wireguard or tailscale
 # wireguard
 CONFIG_PACKAGE_kmod-wireguard=y
 CONFIG_PACKAGE_wireguard-tools=y
 CONFIG_PACKAGE_luci-proto-wireguard=y
 CONFIG_PACKAGE_qrencode=y
+
+# tailscale
+CONFIG_PACKAGE_tailscale=y
+CONFIG_PACKAGE_luci-app-tailscale-community=y
 
 ### https dns - DoH DoL
 # CONFIG_PACKAGE_https-dns-proxy is not set
@@ -85,8 +90,6 @@ CONFIG_PACKAGE_collectd-mod-ping=y
 # CONFIG_PACKAGE_usteer=y
 # CONFIG_PACKAGE_luci-app-usteer=y
 
-CONFIG_PACKAGE_irqbalance=y
-CONFIG_PACKAGE_luci-app-irqbalance=y
 
 # SQM
 # remove one: qosify or sqm-scripts via rc.local
