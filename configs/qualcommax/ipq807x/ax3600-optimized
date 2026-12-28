@@ -1,10 +1,7 @@
 #
-# curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/qualcommax/ipq807x/ax3600 > .config
+# curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/qualcommax/ipq807x/ax3600-optimized > .config
 # later, eg.:
 # curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/common/main-router >> .config
-#
-# Optional: to use nss build
-# curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/common/nss >> .config
 #
 
 CONFIG_TARGET_qualcommax=y

@@ -1,5 +1,5 @@
 #
-# curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/qualcommax/ipq50xx/gl-b3000 > .config
+# curl -SL https://raw.githubusercontent.com/danpawlik/openwrt-builder/master/configs/qualcommax/ipq50xx/gl-b3000-edma > .config
 #
 
 # Based on https://github.com/kuncy7/openwrt-nss-edma/blob/ipq50xx-nss-pre-rebase-20260906/README.ipq50xx.md
