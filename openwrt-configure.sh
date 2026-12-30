@@ -178,3 +178,5 @@ esac
 # To replace mbedtls with wolfssl via firmware-selector, just add:
 # -wpad-basic-mbedtls -libustream-mbedtls -libmbedtls libustream-wolfssl wpad-wolfssl -apk-mbedtls apk-wolfssl
 #
+# Additional kernel mods for easier debugging e.g. VoWifi, others.
+# kmod-nf-conntrack-bridge kmod-nf-flow kmod-nft-flow-offload kmod-nft-bridge kmod-br-netfilter kmod-nf-conntrack-netlink

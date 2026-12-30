@@ -195,6 +195,21 @@ make -j $(nproc) defconfig clean download world;
 mv bin/targets/airoha/an7581/ bin/targets/airoha/an7581-w1700k-$(date +%F-%R)
 ```
 
+## Example packages to install in firmware-selector
+
+* main router
+
+```shell
+collectd collectd-mod-sensors collectd-mod-dns collectd-mod-wireless collectd-mod-ping luci-app-statistics luci htop curl owut luci-mod-dashboard ddns-scripts luci-app-ddns luci-proto-wireguard kmod-wireguard wireguard-tools qrencode tc-full pciutils kmod-phy-aquantia kmod-tun tailscale luci-app-tailscale-community luci-app-sqm dnscrypt-proxy2 librespeed-go bridger luci-i18n-firewall-pl luci-i18n-irqbalance-pl luci-i18n-statistics-pl luci-i18n-base-pl -wpad-basic-mbedtls wpad-mbedtls luci-ssl tcpdump iperf3 ethtool-full vim
+```
+
+* dumb ap
+
+```
+collectd collectd-mod-sensors collectd-mod-dns collectd-mod-wireless collectd-mod-ping luci-app-statistics luci htop curl owut luci-mod-dashboard bridger luci-i18n-firewall-pl luci-i18n-irqbalance-pl luci-i18n-statistics-pl luci-i18n-base-pl -wpad-basic-mbedtls wpad-mbedtls luci-ssl tcpdump iperf3 ethtool-full vim
+```
+
+
 ## With Ansible - WIP (Work In Progress)
 
 * Install Ansible:
